@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The riot package API</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">The riot package API</h1>
+
+</header>
+
+
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(riot)</span></code></pre></div>
+</div>
+<p>This vignette describes the public API of <a href="https://tractoverse.github.io/riot/">{riot}</a> and the internal design of the package. It is aimed at developers who want to extend riot or reuse its internal machinery.</p>
+<h2 id="public-api">Public API</h2>
+<p>The public API is deliberately small: two exported functions.</p>
+<h3 id="read_bundle-import-bundles"><code>read_bundle()</code> — import bundles</h3>
+<p><code>read_bundle(file, reference_file = NULL, bundle_data = list())</code> reads a tractography file and returns a <code>bundle</code> (or a single <code>streamline</code> when the file contains exactly one tract).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;UF_left.vtk&quot;</span>, <span class="at">package =</span> <span class="st">&quot;riot&quot;</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of data points: 38697</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/private/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpIUEZKK/Rinstd10d57379b3d/riot/extdata/UF_left.vtk&#39; has been successfully imported.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(b)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] &quot;fiber::bundle&quot; &quot;S7_object&quot;</span></span></code></pre></div>
+</div>
+<p>The supported extensions are declared by the internal <code>supported_formats()</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>riot<span class="sc">:::</span><span class="fu">supported_formats</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] &quot;vtk&quot; &quot;vtp&quot; &quot;fds&quot; &quot;tck&quot; &quot;trk&quot; &quot;trx&quot; &quot;fib&quot; &quot;dpy&quot;</span></span></code></pre></div>
+</div>
+<p>Dispatch is by file extension:</p>
+<ul>
+<li><code>.vtk</code>, <code>.vtp</code>, <code>.fds</code> — the C++ readers <code>ReadVTK()</code>, <code>ReadVTP()</code>, <code>ReadFDS()</code>;</li>
+<li><code>.tck</code> — <code>read_mrtrix()</code>;</li>
+<li><code>.trk</code> — <code>read_trk()</code>;</li>
+<li><code>.trx</code>, <code>.fib</code>, <code>.dpy</code> — the DIPY Python bridge through <code>reticulate</code>.</li>
+</ul>
+<p>For the DIPY-backed formats, <code>read_bundle()</code> requires a <code>reference_file</code> and initialises the Python bridge with the internal <code>check_dipy()</code> helper.</p>
+<h3 id="write_bundle-export-bundles"><code>write_bundle()</code> — export bundles</h3>
+<p><code>write_bundle(x, file, reference_file = NULL)</code> writes a <code>bundle</code> (or a single <code>streamline</code>) to a file, invisibly returning <code>x</code> so it can be used in pipes. The target format is chosen from the file extension of <code>file</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.vtk&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_bundle</span>(b, out)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of arrays: 0</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in `b` has been successfully exported to &#39;/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpNhWHi0/filed1e73a15c96f.vtk&#39;.</span></span></code></pre></div>
+</div>
+<h2 id="internal-functions">Internal functions</h2>
+<p>The internal (non-exported) API is what the C++ layer and the format readers are built on.</p>
+<h3 id="conversion-between-bundle-objects-and-the-c-flat-list">Conversion between <code>bundle</code> objects and the C++ flat list</h3>
+<p>The C++ functions do not know about S7 objects. They exchange data through a flat named list with the columns:</p>
+<ul>
+<li><code>X</code>, <code>Y</code>, <code>Z</code> — point coordinates;</li>
+<li><code>PointId</code> — 1-based position of the point within its streamline;</li>
+<li><code>StreamlineId</code> — 1-based identifier of the streamline.</li>
+</ul>
+<p>Additional columns hold per-point scalar attributes. Columns named by <code>streamline_cols</code> are treated as per-streamline attributes instead.</p>
+<p>Two internal functions convert between the two representations:</p>
+<ul>
+<li><code>flat_list_to_bundle(lst, streamline_cols = character(0))</code> — converts the flat list returned by <code>ReadVTK()</code>, <code>ReadVTP()</code>, <code>ReadFDS()</code>, or the TCK/TRK readers into a <code>streamline</code> or <code>bundle</code>;</li>
+<li><code>bundle_to_flat_list(x)</code> — converts a <code>bundle</code> or <code>streamline</code> back into the flat list expected by <code>WriteVTK()</code>, <code>WriteVTP()</code>, and <code>WriteFDS()</code>.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>flat <span class="ot">&lt;-</span> riot<span class="sc">:::</span><span class="fu">bundle_to_flat_list</span>(b)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(flat)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] &quot;X&quot;            &quot;Y&quot;            &quot;Z&quot;            &quot;PointId&quot;      &quot;StreamlineId&quot;</span></span></code></pre></div>
+</div>
+<p>The conversion is <code>O(points)</code> rather than <code>O(streamlines × points)</code>: it uses <code>split(seq_along(sid), sid)</code> once to group point indices per streamline instead of scanning all points for each streamline. This matters for the TRK reader, which can process hundreds of thousands of points.</p>
+<h3 id="the-mrtrix-reader">The MRtrix reader</h3>
+<p><code>read_mrtrix()</code> handles <code>.tck</code> and <code>.tsf</code> files. It is split into:</p>
+<ul>
+<li><code>read_header()</code> — parses the text header and derives the data offset, endianness, and element size;</li>
+<li><code>read_tck()</code> — reads the binary track data, using <code>NaN</code> separators between streamlines and an <code>Inf</code> terminator at the end;</li>
+<li><code>read_tsf()</code> — reads track-scalar data, matching scalars to streamlines.</li>
+</ul>
+<p><code>read_mrtrix()</code> merges <code>.tsf</code> scalar columns into the tracks when the timestamps, streamline counts, and point counts match.</p>
+<h3 id="the-trk-reader">The TRK reader</h3>
+<p><code>read_trk()</code> reads the binary TrackVis format. It uses <code>read_fixed_char_binary()</code> for null-terminated header strings and <code>retrieve_trk_endianness()</code> to detect big/little endian by checking the <code>hdr_size</code> field (1000 bytes) at offset 996. The bulk of the parsing happens in the C++ function <code>ReadTRK()</code>, which reads the whole file body in a single <code>fread()</code> call and pre-allocates the output vectors after a counting pass.</p>
+<h2 id="the-c-layer">The C++ layer</h2>
+<p>Four C++ entry points are registered via cpp11 and re-exported as internal R functions in <code>R/cpp11.R</code>:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>R function</th>
+<th>C++ function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ReadVTK(path)</code></td>
+<td><code>ReadVTK</code></td>
+<td>read legacy <code>.vtk</code> polydata</td>
+</tr>
+<tr class="even">
+<td><code>ReadVTP(path)</code></td>
+<td><code>ReadVTP</code></td>
+<td>read XML <code>.vtp</code> polydata</td>
+</tr>
+<tr class="odd">
+<td><code>ReadFDS(path)</code></td>
+<td><code>ReadFDS</code></td>
+<td>read medInria <code>.fds</code> XML bundle</td>
+</tr>
+<tr class="even">
+<td><code>ReadTRK(...)</code></td>
+<td><code>ReadTRK</code></td>
+<td>read TrackVis <code>.trk</code> (fast path)</td>
+</tr>
+<tr class="odd">
+<td><code>WriteVTK(flat, path)</code></td>
+<td><code>WriteVTK</code></td>
+<td>write legacy <code>.vtk</code></td>
+</tr>
+<tr class="even">
+<td><code>WriteVTP(flat, path)</code></td>
+<td><code>WriteVTP</code></td>
+<td>write XML <code>.vtp</code></td>
+</tr>
+<tr class="odd">
+<td><code>WriteFDS(flat, path)</code></td>
+<td><code>WriteFDS</code></td>
+<td>write medInria <code>.fds</code></td>
+</tr>
+</tbody>
+</table>
+<p>The readers return the flat list described above; the writers accept it. The VTK classes come from the <code>rvtk</code> package, which supplies pre-compiled VTK headers and libraries at compile time.</p>
+<p>The FDS reader/writer use the bundled TinyXML-2 parser (zlib license). The bundled copy is modified to avoid <code>printf</code>/<code>stdout</code> in compliance with the <em>Writing R Extensions</em> manual.</p>
+<h2 id="the-dipy-python-bridge">The DIPY Python bridge</h2>
+<p>The formats <code>.trx</code>, <code>.fib</code>, and <code>.dpy</code> are handled by <a href="https://docs.dipy.org/">DIPY</a> through <a href="https://rstudio.github.io/reticulate/">{reticulate}</a>. The internal state is kept in two package-level globals (<code>io_stateful_tractogram</code>, <code>io_streamline</code>), lazily initialised by <code>check_dipy()</code>. Reticulate’s <code>py_require(&quot;dipy&quot;)</code> ensures that a Python environment with <code>dipy</code> is available, provisioning it automatically when needed (reticulate &gt;= 1.41).</p>
+<p>These code paths are skipped during coverage (<code># nocov start</code>/<code>end</code>) because they require a Python environment.</p>
+<h2 id="adding-a-new-format">Adding a new format</h2>
+<p>To add a new native format:</p>
+<ol type="1">
+<li>Implement a reader that returns the flat list (columns <code>X</code>, <code>Y</code>, <code>Z</code>, <code>PointId</code>, <code>StreamlineId</code>, plus optional attribute columns) and, if writable, a writer that accepts it.</li>
+<li>Register the extension in <code>supported_formats()</code>.</li>
+<li>Add a branch in <code>read_bundle()</code> (and <code>write_bundle()</code> for writers).</li>
+<li>Add tests in <code>inst/tinytest/</code>; the TRK and TCK test files show how to build minimal binary fixtures without external tools.</li>
+</ol>
+<p>The flat-list contract is the seam that keeps new formats decoupled from the S7 data model: readers only need to produce the list, and <code>flat_list_to_bundle()</code> takes care of the rest.</p>
+
+
+
+
+
+</body></html>

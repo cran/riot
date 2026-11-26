@@ -1,3 +1,2 @@
-.onUnload <- function (libpath) {
-  library.dynam.unload("riot", libpath)
-}
+io_stateful_tractogram <- NULL
+io_streamline <- NULL

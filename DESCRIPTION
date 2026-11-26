@@ -1,11 +1,11 @@
 Package: riot
 Title: R Inputs/Outputs for Tractography
-Version: 1.1.0
+Version: 1.2.0
 Authors@R: c(
     person(
         given = "Aymeric",
         family = "Stamm",
-        role = c("aut", "cre"),
+        role = c("aut", "cre", "cph"),
         email = "aymeric.stamm@cnrs.fr",
         comment = c(ORCID = "0000-0002-8725-3654")
     ),
@@ -26,28 +26,39 @@ Authors@R: c(
         role = "ctb", 
         comment = "Author of the freesurferformats R package"
     ))
-Description: An input-output interface for reading in and writing out common 
-    VTK formats that store tractography data. This data comes in the form of 3D 
-    polygons with possibly attributes at each point. These are obtained via 
-    tracking algorithms from diffusion MRI and are a non-invasive way of 
-    studying brain structural connectivity.
+Description: Provides a unified input-output interface for reading and writing
+    bundles — collections of 3-D polylines (streamlines) reconstructed by
+    fibre-tracking algorithms applied to diffusion MRI data. Supported formats
+    include VTK (.vtk), VTP (.vtp), medInria FDS (.fds), MRtrix TCK/TSF
+    (.tck/.tsf), and TrackVis TRK (.trk), with additional formats accessible
+    via the 'DIPY' Python library through 'reticulate'. Bundles are represented
+    in R using the S7 classes defined in the 'fiber' package: a single tract
+    (class 'streamline') stores its coordinates, per-point scalar attributes,
+    and per-streamline scalar attributes in separate, typed slots; a collection
+    of tracts (class 'bundle') wraps a list of streamlines together with
+    optional bundle-level metadata. VTK support is provided at compile time by
+    the 'rvtk' package, which supplies pre-compiled VTK libraries and headers
+    so that no manual VTK installation is required on most platforms.
 License: MIT + file LICENSE
 Encoding: UTF-8
-RoxygenNote: 7.2.3
-LinkingTo: Rcpp
-Imports: Rcpp, readr, fs, cli, rlang, tibble, purrr, dplyr
-URL: https://github.com/astamm/riot
-BugReports: https://github.com/astamm/riot/issues
-Suggests: covr, testthat (>= 3.0.0), withr
-SystemRequirements: cmake (>= 3.15.0) used only but systematically on
-        macOS and Linux platforms to build VTK from source.
-Config/testthat/edition: 3
+LinkingTo: cpp11,
+Imports: cli, fiber, fs, rlang, rvtk (>= 0.2.0)
+Suggests: knitr, pkgdown, quarto, reticulate, tinytest
+VignetteBuilder: quarto
+SystemRequirements: Python (>= 3.7) with the 'dipy' package is
+        optional; required only for TRX, FIB, and DPY bundle formats.
+URL: https://github.com/tractoverse/riot,
+        https://tractoverse.github.io/riot/
+BugReports: https://github.com/tractoverse/riot/issues
+Config/roxygen2/version: 8.1.1
+Config/roxygen2/markdown: TRUE
 NeedsCompilation: yes
-Packaged: 2023-01-06 21:00:37 UTC; stamm-a
-Author: Aymeric Stamm [aut, cre] (<https://orcid.org/0000-0002-8725-3654>),
+Packaged: 2026-11-26 09:31:11 UTC; stamm-a
+Author: Aymeric Stamm [aut, cre, cph] (ORCID:
+    <https://orcid.org/0000-0002-8725-3654>),
   Jeroen Ooms [ctb],
   Lee Thomason [ctb] (Author of the TinyXML2 C++ XML parser),
   Tim Schäfer [ctb] (Author of the freesurferformats R package)
 Maintainer: Aymeric Stamm <aymeric.stamm@cnrs.fr>
 Repository: CRAN
-Date/Publication: 2023-01-07 00:10:02 UTC
+Date/Publication: 2026-11-26 14:10:02 UTC

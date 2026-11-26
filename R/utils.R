@@ -1,18 +1,25 @@
-write_formats <- function() {
-  c("vtk", "vtp", "fds")
+supported_formats <- function() {
+  c("vtk", "vtp", "fds", "tck", "trk", "trx", "fib", "dpy")
 }
 
-read_formats <- function() {
-  c(write_formats(), "tck", "trk")
+# Internal helper: declare the optional DIPY Python dependency and lazily
+# initialise the two module-level globals used by the DIPY code
+# paths in read_bundle() and write_bundle().
+# nocov start
+check_dipy <- function() {
+  if (!requireNamespace("reticulate", quietly = TRUE)) {
+    cli::cli_abort(c(
+      "The {.pkg reticulate} package is required to read/write this format.",
+      "i" = "Install it with {.run install.packages('reticulate')}."
+    ))
+  }
+  # Declare DIPY as an optional Python requirement; reticulate >= 1.41
+  # will provision it automatically in an ephemeral virtual environment.
+  reticulate::py_require("dipy")
+  if (is.null(io_stateful_tractogram)) {
+    io_stateful_tractogram <<- reticulate::import("dipy.io.stateful_tractogram")
+    io_streamline <<- reticulate::import("dipy.io.streamline")
+  }
+  invisible(NULL)
 }
-
-format.maf_df <- function(x, ...) {
-  n <- length(unique(x$StreamlineId))
-  cli::cli_alert_info("Set of {n} fascicles.")
-  dist_npts <- sapply(1:n, function(.x) sum(x$StreamlineId == .x))
-  cli::cli_alert_info("Distribution of the number of sampled points per fascicles: {summary(dist_npts)}.")
-}
-
-print.maf_df <- function(x, ...) {
-  cat(format(x, ...), "\n")
-}
+# nocov end

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Importing and exporting bundles with riot</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Importing and exporting bundles with riot</h1>
+
+</header>
+
+
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(riot)</span></code></pre></div>
+</div>
+<h2 id="what-riot-does">What riot does</h2>
+<p><a href="https://tractoverse.github.io/riot/">{riot}</a> (R Inputs/Outputs for Tractography) reads and writes tractography data: bundles of streamlines (3-D polylines) reconstructed by fibre-tracking algorithms applied to diffusion MRI data. It is the input/output layer of the <a href="https://github.com/tractoverse/tractoverse">{tractoverse}</a> package family.</p>
+<p>The central functions are:</p>
+<ul>
+<li><code>read_bundle()</code> — import a bundle from a file in one of the supported formats;</li>
+<li><code>write_bundle()</code> — export a bundle to a file.</li>
+</ul>
+<p>Bundles live in R as the S7 classes <code>streamline</code> and <code>bundle</code> defined by the <a href="https://tractoverse.github.io/fiber/">{fiber}</a> package:</p>
+<ul>
+<li>a <strong>streamline</strong> holds one fibre tract: <code>@points</code> is an <span class="math inline"><em>n</em> × 3</span> numeric matrix with columns <code>X</code>, <code>Y</code>, <code>Z</code>; <code>@point_data</code> is a named list of per-point scalar attributes (e.g. fractional anisotropy sampled at every point); <code>@streamline_data</code> is a named list of per-streamline scalars (e.g. a tract-level weight);</li>
+<li>a <strong>bundle</strong> is an ordered collection of streamlines in <code>@streamlines</code>, plus optional bundle-level metadata in <code>@bundle_data</code>.</li>
+</ul>
+<p><code>read_bundle()</code> returns a single <code>streamline</code> when the file contains exactly one tract and a <code>bundle</code> otherwise.</p>
+<h2 id="supported-formats">Supported formats</h2>
+<p><code>read_bundle()</code> reads:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Extension</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://vtk.org">VTK</a> legacy &amp; XML</td>
+<td><code>.vtk</code>, <code>.vtp</code></td>
+<td>native, compiled in C++</td>
+</tr>
+<tr class="even">
+<td><a href="https://med.inria.fr">medInria</a></td>
+<td><code>.fds</code></td>
+<td>native, compiled in C++</td>
+</tr>
+<tr class="odd">
+<td><a href="https://mrtrix.readthedocs.io/en/latest/getting_started/image_data.html">MRtrix</a></td>
+<td><code>.tck</code>, <code>.tsf</code></td>
+<td>native, pure R</td>
+</tr>
+<tr class="even">
+<td><a href="https://trackvis.org/docs/?subsect=fileformat">TrackVis</a></td>
+<td><code>.trk</code></td>
+<td>native, hybrid R/C++</td>
+</tr>
+<tr class="odd">
+<td>TrackVis TRX</td>
+<td><code>.trx</code></td>
+<td>via ‘DIPY’ (Python)</td>
+</tr>
+<tr class="even">
+<td>DIPY bundles</td>
+<td><code>.dpy</code></td>
+<td>via ‘DIPY’ (Python)</td>
+</tr>
+<tr class="odd">
+<td>FIB</td>
+<td><code>.fib</code></td>
+<td>via ‘DIPY’ (Python)</td>
+</tr>
+</tbody>
+</table>
+<p><code>write_bundle()</code> writes <code>.vtk</code>, <code>.vtp</code>, and <code>.fds</code> natively, and <code>.trk</code>, <code>.tck</code>, <code>.trx</code>, <code>.fib</code>, and <code>.dpy</code> through ‘DIPY’.</p>
+<p>The formats read or written through <a href="https://docs.dipy.org/">DIPY</a> require a Python environment with the <code>dipy</code> package and a reference image (see below).</p>
+<h2 id="example-data">Example data</h2>
+<p>riot ships a few small example bundles in <code>inst/extdata</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>extdata <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="at">package =</span> <span class="st">&quot;riot&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>(extdata)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] &quot;AF_left.tck&quot; &quot;CCMid.trk&quot;   &quot;UF_left&quot;     &quot;UF_left.fds&quot; &quot;UF_left.vtk&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] &quot;UF_left.vtp&quot;</span></span></code></pre></div>
+</div>
+<h2 id="reading-a-bundle">Reading a bundle</h2>
+<p>The most direct way to import a bundle is <code>read_bundle()</code> with the path to a file:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>uf_left_vtk <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(<span class="fu">system.file</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;extdata&quot;</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;UF_left.vtk&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">package =</span> <span class="st">&quot;riot&quot;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of data points: 38697</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/private/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpIUEZKK/Rinstd10d57379b3d/riot/extdata/UF_left.vtk&#39; has been successfully imported.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>uf_left_vtk</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Object of class `fiber::bundle()` with 2042 streamlines and [9–33] points per streamline. ──</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Point attributes: none</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Streamline attributes: none</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Bundle attributes: none</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span></code></pre></div>
+</div>
+<p>The result is a <code>bundle</code> (or a <code>streamline</code> if the file contains a single tract). Its <code>@streamlines</code> slot holds one <code>streamline</code> per tract:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(uf_left_vtk)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2042</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(uf_left_vtk<span class="sc">@</span>streamlines[[<span class="dv">1</span>L]]<span class="sc">@</span>points)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 27</span></span></code></pre></div>
+</div>
+<p>You can read any of the supported formats the same way:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>uf_left_vtp <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(<span class="fu">system.file</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;extdata&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;UF_left.vtp&quot;</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">package =</span> <span class="st">&quot;riot&quot;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of data points: 38697</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/private/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpIUEZKK/Rinstd10d57379b3d/riot/extdata/UF_left.vtp&#39; has been successfully imported.</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>uf_left_fds <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(<span class="fu">system.file</span>(</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;extdata&quot;</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;UF_left.fds&quot;</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">package =</span> <span class="st">&quot;riot&quot;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of data points: 38697</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/private/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpIUEZKK/Rinstd10d57379b3d/riot/extdata/UF_left.fds&#39; has been successfully imported.</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>af_left_tck <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(<span class="fu">system.file</span>(</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;extdata&quot;</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;AF_left.tck&quot;</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">package =</span> <span class="st">&quot;riot&quot;</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/private/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpIUEZKK/Rinstd10d57379b3d/riot/extdata/AF_left.tck&#39; has been successfully imported.</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>cc_mid_trk <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;CCMid.trk&quot;</span>, <span class="at">package =</span> <span class="st">&quot;riot&quot;</span>))</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/private/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpIUEZKK/Rinstd10d57379b3d/riot/extdata/CCMid.trk&#39; has been successfully imported.</span></span></code></pre></div>
+</div>
+<h3 id="attaching-bundle-level-metadata-at-import-time">Attaching bundle-level metadata at import time</h3>
+<p>The <code>bundle_data</code> argument lets you attach a named list of metadata directly at import time. It is stored in the <code>@bundle_data</code> slot of the returned <code>bundle</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>uf_left_meta <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;UF_left.vtk&quot;</span>, <span class="at">package =</span> <span class="st">&quot;riot&quot;</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">bundle_data =</span> <span class="fu">list</span>(<span class="at">subject =</span> <span class="st">&quot;sub-01&quot;</span>, <span class="at">hemisphere =</span> <span class="st">&quot;left&quot;</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of data points: 38697</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/private/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpIUEZKK/Rinstd10d57379b3d/riot/extdata/UF_left.vtk&#39; has been successfully imported.</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>uf_left_meta<span class="sc">@</span>bundle_data</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $subject</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] &quot;sub-01&quot;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $hemisphere</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] &quot;left&quot;</span></span></code></pre></div>
+</div>
+<p>When the file contains a single streamline, <code>bundle_data</code> is ignored with a warning (a <code>streamline</code> has no <code>@bundle_data</code> slot).</p>
+<h3 id="formats-that-need-a-reference-image">Formats that need a reference image</h3>
+<p>Formats read through DIPY (<code>.trx</code>, <code>.fib</code>, <code>.dpy</code>) do not store the image space they live in. You must pass a reference image to position the bundle correctly:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_bundle</span>(<span class="st">&quot;path/to/bundle.trx&quot;</span>, <span class="at">reference_file =</span> <span class="st">&quot;path/to/reference.nii.gz&quot;</span>)</span></code></pre></div>
+<p>This requires <code>reticulate</code> and a Python environment with the <code>dipy</code> package. On first use, reticulate provisions <code>dipy</code> automatically in an ephemeral virtual environment (reticulate &gt;= 1.41).</p>
+<h2 id="transforming-a-bundle">Transforming a bundle</h2>
+<p>A <code>bundle</code> is a plain list of <code>streamline</code> objects, so you can use the usual list tools or the geometry helpers provided by <strong>fiber</strong>. For example, to keep only the first 10 streamlines:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>small <span class="ot">&lt;-</span> uf_left_vtk</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>small<span class="sc">@</span>streamlines <span class="ot">&lt;-</span> small<span class="sc">@</span>streamlines[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(small)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 10</span></span></code></pre></div>
+</div>
+<h2 id="writing-a-bundle">Writing a bundle</h2>
+<p><code>write_bundle()</code> exports a <code>bundle</code> (or a single <code>streamline</code>) to a file. The format is chosen from the file extension:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;UF_left_copy.vtk&quot;</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_bundle</span>(uf_left_vtk, out)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of arrays: 0</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in `uf_left_vtk` has been successfully exported to &#39;/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpMoyfIq/UF_left_copy.vtk&#39;.</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Round-trip: read it back</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>uf_left_copy <span class="ot">&lt;-</span> <span class="fu">read_bundle</span>(out)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of data points: 38697</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of streamlines: 2042</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ The bundle stored in &#39;/var/folders/3j/k56349vx2x9_f27779mgy8zm0000gn/T/RtmpMoyfIq/UF_left_copy.vtk&#39; has been successfully imported.</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(uf_left_vtk, uf_left_copy)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+</div>
+<p>The same works for <code>.vtp</code> and <code>.fds</code>. Writing the DIPY-backed formats (<code>.trk</code>, <code>.tck</code>, <code>.trx</code>, <code>.fib</code>, <code>.dpy</code>) requires a reference image:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_bundle</span>(uf_left_vtk, <span class="st">&quot;path/to/bundle.trk&quot;</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">reference_file =</span> <span class="st">&quot;path/to/reference.nii.gz&quot;</span>)</span></code></pre></div>
+<p>Some formats keep additional attributes attached to streamlines or points (e.g. <code>.trk</code> and <code>.trx</code>); others (e.g. <code>.tck</code> and <code>.dpy</code>) do not.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li>The <a href="riot-api.html">riot API vignette</a> describes the package’s internal functions and the design of the C++ layer.</li>
+<li>The <a href="https://tractoverse.github.io/fiber/">{fiber}</a> package provides the <code>streamline</code> and <code>bundle</code> classes.</li>
+<li>The other tractoverse packages ({rtists} for visualization, {bot} for optimal transport of bundles, {toad} for atlases) build on the same data model.</li>
+</ul>
+
+
+
+
+
+</body></html>
