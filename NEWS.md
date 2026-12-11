@@ -1,3 +1,37 @@
+# riot 1.2.2
+
+### Bug fixes
+
+* Fixed a compile error on musl-based systems (CRAN's `musl` additional
+  check): the bundled TinyXML-2 used the non-standard `fseeko64`/`ftello64`
+  LFS64 aliases on 64-bit Unix, which musl libc >= 1.2.4 no longer defines.
+  They are now only used on non-musl 64-bit Unix; other Unix-like systems
+  fall back to the standard `fseeko`/`ftello`.
+
+### Documentation
+
+* Replaced the `https://med.inria.fr` URL (which times out in CRAN incoming
+  checks) with the reachable `https://gitlab.inria.fr/visages/medinria-public`
+  in the documentation, README and vignette.
+
+# riot 1.2.1
+
+### Bug fixes
+
+* `write_bundle()` no longer crashes when the argument expression is not a
+  plain symbol (e.g. `write_bundle(1:5, file)`): the class-check abort and the
+  success message interpolated the captured argument with
+  `rlang::as_name()`, which only accepts symbols. They now use
+  `rlang::as_label()`, which handles calls and expressions too.
+
+### Dependencies
+
+* Bumped `rvtk (>= 0.2.0)` to `rvtk (>= 0.3.0)`. rvtk 0.3.0 adds automatic
+  selection of the libc++-built Linux archive when the build compiler targets
+  libc++ (as CRAN's `r-devel-linux-x86_64-fedora-clang` flavor does). The
+  stricter minimum keeps that flavor from linking the GCC/libstdc++ archive,
+  which corrupted reads and segfaulted in riot's tests and vignettes.
+
 # riot 1.2.0
 
 ### New features

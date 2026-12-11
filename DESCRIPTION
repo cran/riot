@@ -1,6 +1,6 @@
 Package: riot
 Title: R Inputs/Outputs for Tractography
-Version: 1.2.0
+Version: 1.2.2
 Authors@R: c(
     person(
         given = "Aymeric",
@@ -42,7 +42,7 @@ Description: Provides a unified input-output interface for reading and writing
 License: MIT + file LICENSE
 Encoding: UTF-8
 LinkingTo: cpp11,
-Imports: cli, fiber, fs, rlang, rvtk (>= 0.2.0)
+Imports: cli, fiber, fs, rlang, rvtk (>= 0.3.0)
 Suggests: knitr, pkgdown, quarto, reticulate, tinytest
 VignetteBuilder: quarto
 SystemRequirements: Python (>= 3.7) with the 'dipy' package is
@@ -50,10 +50,10 @@ SystemRequirements: Python (>= 3.7) with the 'dipy' package is
 URL: https://github.com/tractoverse/riot,
         https://tractoverse.github.io/riot/
 BugReports: https://github.com/tractoverse/riot/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/roxygen2/markdown: TRUE
 NeedsCompilation: yes
-Packaged: 2026-11-26 09:31:11 UTC; stamm-a
+Packaged: 2026-12-11 12:36:49 UTC; stamm-a
 Author: Aymeric Stamm [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0002-8725-3654>),
   Jeroen Ooms [ctb],
@@ -61,4 +61,4 @@ Author: Aymeric Stamm [aut, cre, cph] (ORCID:
   Tim Schäfer [ctb] (Author of the freesurferformats R package)
 Maintainer: Aymeric Stamm <aymeric.stamm@cnrs.fr>
 Repository: CRAN
-Date/Publication: 2026-11-26 14:10:02 UTC
+Date/Publication: 2026-12-11 16:02:08 UTC

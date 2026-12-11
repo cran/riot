@@ -94,6 +94,9 @@ static inline int TIXML_VSCPRINTF(const char *format, va_list va) {
 #define TIXML_SNPRINTF snprintf
 #define TIXML_VSNPRINTF vsnprintf
 static inline int TIXML_VSCPRINTF(const char *format, va_list va) {
+  if (!format) {
+    return 0;
+  }
   int len = vsnprintf(0, 0, format, va);
   TIXMLASSERT(len >= 0);
   return len;
@@ -107,12 +110,12 @@ static inline int TIXML_VSCPRINTF(const char *format, va_list va) {
 #elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__ANDROID__)
 #define TIXML_FSEEK fseeko
 #define TIXML_FTELL ftello
-#elif defined(__unix__) && defined(__x86_64__)
+#elif defined(__unix__) && defined(__x86_64__) && defined(__GLIBC__)
 #define TIXML_FSEEK fseeko64
 #define TIXML_FTELL ftello64
 #else
-#define TIXML_FSEEK fseek
-#define TIXML_FTELL ftell
+#define TIXML_FSEEK fseeko
+#define TIXML_FTELL ftello
 #endif
 
 static const char LINE_FEED =
@@ -1999,7 +2002,9 @@ static FILE *callfopen(const char *filepath, const char *mode) {
 }
 
 void XMLDocument::DeleteNode(XMLNode *node) {
-  TIXMLASSERT(node);
+  if (node == 0) {
+    return; // check for null pointer
+  }
   TIXMLASSERT(node->_document == this);
   if (node->_parent) {
     node->_parent->DeleteChild(node);
