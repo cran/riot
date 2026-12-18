@@ -1,7 +1,7 @@
-d0a874b49cb2d9a82cae532fe4b03bb2 *DESCRIPTION
+813b57f7ae9b5b335ac649e413522988 *DESCRIPTION
 e9a9f0d25e1227cb234184a61e1e3e11 *LICENSE
 a6a3bcecadd7c255cbda4a3d910c77f0 *NAMESPACE
-f18cbed0b93157385f0031b47f4130e6 *NEWS.md
+efffc31a551517ef1d0ffbee23b9d52a *NEWS.md
 fd7f0ffc3d7208fef6757eb7e481fdeb *R/bundle.R
 b42b27a8dee8f1ffb7dbb967a6c8afc5 *R/cpp11.R
 afd5fa0ded62deb3d5847ed803c041de *R/read-bundle.R
@@ -16,10 +16,10 @@ cbb9c4e90fa34332d98cd5caab280c94 *R/write-bundle.R
 ef29c81bbfb29b33b90e9f9d5b8c5db4 *build/vignette.rds
 c014fb14da11127413c9e7cb8ff926f2 *inst/brand/NOTICE
 67333e17b863d054c66bad7290c58a15 *inst/doc/riot-api.R
-2ff4c045bc92e6f1c4f6ae1d28c76625 *inst/doc/riot-api.html
+47b6a57dd7edbc992e0ba72d8221d3cd *inst/doc/riot-api.html
 a27d8953df1ba2f54376945a9b226ee1 *inst/doc/riot-api.qmd
 c97147c415076bcffe5f5a96086ad967 *inst/doc/riot.R
-db1a0257cbd3683307d34f0dc0229272 *inst/doc/riot.html
+ef5ec836ff01bbd01232916c7cbc33cb *inst/doc/riot.html
 c9af82bb0ebc78e954770c2b93d50691 *inst/doc/riot.qmd
 f5e17d5d4661f105521fe54807ca5e8b *inst/extdata/AF_left.tck
 557fa85ee3ae7cc1a083fdd24f0656c8 *inst/extdata/CCMid.trk
